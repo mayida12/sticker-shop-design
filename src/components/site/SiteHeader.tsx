@@ -12,7 +12,7 @@ export type NavItem = {
 
 const NAV_ITEMS: NavItem[] = [
   { label: "Home", to: "/" },
-  { label: "Shop", to: "/", hasChildren: true },
+  { label: "Shop", to: "/shop" },
   { label: "About", to: "/" },
   { label: "FAQs", to: "/" },
   { label: "Contact us", to: "/" },

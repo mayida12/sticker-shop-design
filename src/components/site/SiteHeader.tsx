@@ -62,9 +62,18 @@ export function SiteHeader() {
           <IconButton label="Account">
             <User className="size-[18px]" />
           </IconButton>
-          <IconButton label="Cart">
+          <Link
+            to="/cart"
+            aria-label={`Cart, ${count} item${count === 1 ? "" : "s"}`}
+            className="relative rounded-full p-2 transition-colors hover:bg-brand-cream"
+          >
             <ShoppingBag className="size-[18px]" />
-          </IconButton>
+            {count > 0 ? (
+              <span className="absolute -top-0.5 -right-0.5 inline-flex min-w-4 justify-center rounded-full bg-primary px-1 text-[10px] leading-4 font-semibold text-primary-foreground">
+                {count}
+              </span>
+            ) : null}
+          </Link>
         </div>
       </div>
 

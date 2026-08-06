@@ -19,6 +19,7 @@ const NAV_ITEMS: NavItem[] = [
 ];
 
 export function SiteHeader() {
+  const { count } = useCart();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (

@@ -1,5 +1,3 @@
-import heroAsset from "@/assets/lavaas-hero.png.asset.json";
-
 /**
  * Hero band: the brand artwork (stripes + scalloped badge + bow) is a single
  * image, so it renders full-bleed with `object-cover` instead of being rebuilt
@@ -8,13 +6,19 @@ import heroAsset from "@/assets/lavaas-hero.png.asset.json";
 export function Hero() {
   return (
     <section>
-      <div className="relative aspect-[4/5] w-full overflow-hidden sm:aspect-[4/3] lg:aspect-[3/2]">
+      <div className="relative w-full overflow-hidden">
         <img
-          src={heroAsset.url}
-          alt="lavaas.co brand badge — kawaii butter bun mascot on a candy-striped background"
-          width={1024}
-          height={1024}
-          className="absolute inset-0 size-full object-cover object-[center_55%]"
+          src="/hero.png"
+          alt="lavaas hero"
+          className="
+        h-[260px]
+        w-full
+        object-cover
+        object-center
+        sm:h-[340px]
+        md:h-[420px]
+        lg:h-[520px]
+      "
         />
       </div>
 

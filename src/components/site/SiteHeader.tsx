@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ChevronDown, Menu, Search, ShoppingBag, User, X } from "lucide-react";
-import logoAsset from "@/assets/lavaas-logo.jpeg.asset.json";
 import { cn } from "@/lib/utils";
 import { useCart } from "@/lib/cart";
 
@@ -38,13 +37,12 @@ export function SiteHeader() {
 
         <Link to="/" className="mx-auto flex flex-col items-center gap-0.5 md:mx-0 md:flex-1">
           <img
-            src={logoAsset.url}
+            src="/lavaas.jpeg"
             alt="lavaas.co butter cookie logo"
             width={512}
             height={512}
-            className="size-10 rounded-full object-cover shadow-sm sm:size-12"
+            className="size-15 rounded-full object-cover sm:size-20"
           />
-          <span className="font-display text-[10px] tracking-[0.25em] uppercase">lavaas.co</span>
         </Link>
 
         <nav className="hidden flex-1 justify-center md:flex" aria-label="Main">

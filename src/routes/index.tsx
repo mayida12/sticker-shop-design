@@ -1,24 +1,42 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { AnnouncementBar } from "@/components/site/AnnouncementBar";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { Hero } from "@/components/site/Hero";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "lavaas.co — Cute Stationery & Kawaii Gifts" },
+      {
+        name: "description",
+        content:
+          "Kawaii stationery, cozy socks and cookie-cute gifts, shipped all over India. New must-gets drop every month at lavaas.co.",
+      },
+      { property: "og:title", content: "lavaas.co — Cute Stationery & Kawaii Gifts" },
+      {
+        property: "og:description",
+        content: "Kawaii stationery, cozy socks and cookie-cute gifts, shipped all over India.",
+      },
+    ],
+  }),
+  component: HomePage,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function HomePage() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
+    <div className="min-h-screen bg-background">
+      <AnnouncementBar
+        messages={[
+          "Please read the terms & conditions before ordering.",
+          "Shipping all over India.",
+        ]}
       />
+      <SiteHeader />
+      <main>
+        <h1 className="sr-only">lavaas.co — cute stationery and kawaii gifts</h1>
+        <Hero />
+        {/* Next up: "New must gets" product carousel. */}
+      </main>
     </div>
   );
 }

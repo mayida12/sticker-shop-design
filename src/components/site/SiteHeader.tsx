@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ChevronDown, Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import logoAsset from "@/assets/lavaas-logo.jpeg.asset.json";
 import { cn } from "@/lib/utils";
+import { useCart } from "@/lib/cart";
 
 export type NavItem = {
   label: string;
@@ -19,6 +20,7 @@ const NAV_ITEMS: NavItem[] = [
 ];
 
 export function SiteHeader() {
+  const { count } = useCart();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -62,9 +64,18 @@ export function SiteHeader() {
           <IconButton label="Account">
             <User className="size-[18px]" />
           </IconButton>
-          <IconButton label="Cart">
+          <Link
+            to="/cart"
+            aria-label={`Cart, ${count} item${count === 1 ? "" : "s"}`}
+            className="relative rounded-full p-2 transition-colors hover:bg-brand-cream"
+          >
             <ShoppingBag className="size-[18px]" />
-          </IconButton>
+            {count > 0 ? (
+              <span className="absolute -top-0.5 -right-0.5 inline-flex min-w-4 justify-center rounded-full bg-primary px-1 text-[10px] leading-4 font-semibold text-primary-foreground">
+                {count}
+              </span>
+            ) : null}
+          </Link>
         </div>
       </div>
 

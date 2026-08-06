@@ -3,9 +3,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { AnnouncementBar } from "@/components/site/AnnouncementBar";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { StickerCard } from "@/components/shop/StickerCard";
-import { SelectionTray, type CartLine } from "@/components/shop/SelectionTray";
+import { SelectionTray } from "@/components/shop/SelectionTray";
 import { CATEGORIES, STICKERS, type StickerCategory } from "@/data/stickers";
 import { cn } from "@/lib/utils";
+import { useCart } from "@/lib/cart";
 
 export const Route = createFileRoute("/shop")({
   head: () => ({
@@ -28,33 +29,12 @@ export const Route = createFileRoute("/shop")({
 
 function ShopPage() {
   const [filter, setFilter] = useState<StickerCategory | "All">("All");
-  const [cart, setCart] = useState<Record<string, number>>({});
+  const { items, lines, subtotal, increment, decrement, clear } = useCart();
 
   const visible = useMemo(
     () => (filter === "All" ? STICKERS : STICKERS.filter((s) => s.category === filter)),
     [filter],
   );
-
-  const lines: CartLine[] = useMemo(
-    () =>
-      STICKERS.filter((s) => (cart[s.id] ?? 0) > 0).map((sticker) => ({
-        sticker,
-        quantity: cart[sticker.id]!,
-      })),
-    [cart],
-  );
-
-  const total = lines.reduce((sum, line) => sum + line.sticker.price * line.quantity, 0);
-
-  const increment = (id: string) => setCart((c) => ({ ...c, [id]: (c[id] ?? 0) + 1 }));
-  const decrement = (id: string) =>
-    setCart((c) => {
-      const next = (c[id] ?? 0) - 1;
-      const copy = { ...c };
-      if (next <= 0) delete copy[id];
-      else copy[id] = next;
-      return copy;
-    });
 
   return (
     <div className="min-h-screen bg-background">
@@ -107,7 +87,7 @@ function ShopPage() {
               <StickerCard
                 key={sticker.id}
                 sticker={sticker}
-                quantity={cart[sticker.id] ?? 0}
+                quantity={items[sticker.id] ?? 0}
                 onAdd={() => increment(sticker.id)}
               />
             ))}
@@ -116,10 +96,10 @@ function ShopPage() {
 
         <SelectionTray
           lines={lines}
-          total={total}
+          total={subtotal}
           onIncrement={increment}
           onDecrement={decrement}
-          onClear={() => setCart({})}
+          onClear={clear}
         />
       </main>
     </div>

@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import type { Sticker } from "@/data/stickers";
 
@@ -37,12 +38,12 @@ export function SelectionTray({
               <Trash2 className="size-3.5" aria-hidden />
               Clear
             </button>
-            <button
-              type="button"
+            <Link
+              to="/cart"
               className="font-display rounded-full bg-primary px-5 py-2.5 text-[11px] tracking-[0.16em] text-primary-foreground uppercase transition-transform hover:scale-[1.03]"
             >
-              Checkout
-            </button>
+              View cart
+            </Link>
           </div>
         </div>
 

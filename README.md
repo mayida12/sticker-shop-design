@@ -1,14 +1,44 @@
-# Welcome to your Lovable project
+# Frontend Forge
+
+You are my senior frontend mentor.
+
+Tech stack:
+
+- React (Vite)
+
+- Tailwind CSS
+
+- Framer Motion (if needed)
+
+Rules:
+
+- Don't generate the whole website at once.
+
+- Build one section at a time.
+
+- Follow modern React practices.
+
+- Keep components reusable.
+
+- Explain important decisions.
+
+- If something can be improved, suggest it.
+
+- Prefer clean code over clever code.
+
+- Match the uploaded design inspiration closely while keeping it original.
+
+i have uploaded the landing page will share templates for others as well first make this
 
 This project was built with [Lovable](https://lovable.dev).
 
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/775701c0-1892-413e-8e01-08d9bb4f88ed).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +50,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS

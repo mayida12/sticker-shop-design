@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ChevronDown, Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import logoAsset from "@/assets/lavaas-logo.jpeg.asset.json";
 import { cn } from "@/lib/utils";
+import { useCart } from "@/lib/cart";
 
 export type NavItem = {
   label: string;
